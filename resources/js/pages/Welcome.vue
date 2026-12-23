@@ -63,6 +63,45 @@ const testimonials = [
 
 ];
 
+const plans = [
+  {
+    name: "Plano Anual",
+    subtitle: "Exclusivo de janeiro",
+    items: ["12 consultas presenciais (1 por mês)", "Avaliação física mensal", "Estratégias individualizadas", "Aplicativo para diário alimentar", "Suporte pós-consulta", "Materiais de apoio"],
+    why: "Para quem quer fazer da saúde uma prioridade ao longo do ano, com tempo para construir hábitos, acompanhar a evolução e ajustar a estratégia com constância.",
+  },
+  {
+    name: "Plano Semestral",
+    subtitle: "6 meses",
+    items: ["6 consultas presenciais (1 por mês)", "Avaliação física", "Planejamento individualizado", "Acompanhamento e ajustes ao longo do processo"],
+    why: "Para quem busca continuidade e prefere um acompanhamento mensal, com tempo suficiente para amadurecer mudanças e consolidar novos hábitos.",
+  },
+  {
+    name: "Plano Trimestral",
+    subtitle: "Acompanhamento quinzenal",
+    items: ["6 consultas (3 presenciais + 3 online)", "Encontros a cada 15 dias", "Avaliação física", "Ajustes frequentes no planejamento", "Suporte pós-consulta"],
+    why: "Para quem se beneficia de encontros mais frequentes e precisa de ajustes próximos para manter o ritmo e lidar melhor com os desafios da rotina.",
+  },
+  {
+    name: "Plano Semanal",
+    subtitle: "Acompanhamento intensivo",
+    items: ["5 consultas em 5 semanas", "Avaliação física", "Planejamento individualizado", "Ajustes estratégicos ao longo das semanas"],
+    why: "Para fases em que um acompanhamento mais intensivo faz diferença, com revisões semanais para direcionar melhor as escolhas e sustentar o foco.",
+  },
+  {
+    name: "Pacote Online",
+    subtitle: "3 consultas",
+    items: ["3 consultas nutricionais online", "Planejamento alimentar individualizado", "Aplicativo para acompanhamento", "Diário alimentar", "Suporte pelo aplicativo", "Materiais de apoio"],
+    why: "Para quem prefere a praticidade do online, mora longe ou tem uma rotina corrida, mas quer um acompanhamento estruturado e presente ao longo do processo.",
+  },
+  {
+    name: "Plano Mensal",
+    subtitle: "1 consulta + 1 retorno",
+    items: ["1 consulta nutricional presencial", "1 retorno de acompanhamento incluso", "Avaliação física", "Planejamento alimentar individualizado", "Estratégias para seus objetivos"],
+    why: "Para quem quer começar com acompanhamento profissional e já tem mais autonomia para aplicar as orientações no dia a dia, com um retorno para os primeiros ajustes.",
+  },
+];
+
 const faqs = ref([
   {
     question: "Qual é a diferença entre os planos?",
@@ -628,314 +667,42 @@ const testimonialCard: CSSProperties = {
         </div>
 
 
-        <!-- Pricing Card -->
+        <!-- Planos 2027 -->
         <div class="max-w-4xl mx-auto">
           <div class="grid md:grid-cols-2 gap-6">
-
-            <!-- Plano Trimestral -->
-            <div class="bg-white border border-gray-200 hover:border-verde-primario/50 rounded-xl pt-12 px-8 pb-8 text-center relative overflow-visible transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-verde-primario/20 grid grid-rows-[auto_1fr_auto] h-full">
-
-              <!-- Header -->
-              <div>
-                <h3 class="text-2xl font-bold text-gray-800 mb-2">Plano Online -  8 semanas</h3>
-
-
-                <!-- Pricing -->
-                <div class="mb-6">
-
-                </div>
+            <div
+              v-for="plan in plans"
+              :key="plan.name"
+              class="bg-white border border-gray-200 hover:border-verde-primario/50 rounded-xl pt-12 px-8 pb-8 text-center relative overflow-visible transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-verde-primario/20 grid grid-rows-[auto_1fr_auto] h-full"
+            >
+              <div v-if="plan.badge" class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-verde-primario text-white px-6 py-2 rounded-full text-sm font-semibold whitespace-nowrap">
+                {{ plan.badge }}
               </div>
-
-              <!-- Features -->
               <div>
-                <ul class="space-y-3 mb-8 text-left">
-                  <li class="flex items-center gap-3">
+                <h3 class="text-2xl font-bold text-gray-800">{{ plan.name }}</h3>
+                <p class="text-sm font-semibold tracking-wide text-verde-primario uppercase mb-6">{{ plan.subtitle }}</p>
+              </div>
+              <div>
+                <ul class="space-y-3 mb-6 text-left">
+                  <li v-for="item in plan.items" :key="item" class="flex items-center gap-3">
                     <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-800">4 consultas online (1 inicial + 3 retornos ao longo de 8 semanas)</span>
-                  </li>
-                   <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-800">Consulta inicial completa com investigação de hábitos, rotina e objetivos</span>
-                  </li>
-                   <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-800">Orientação para fotos e medidas corporais para acompanhamento da evolução</span>
-                  </li>
-                   <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-800">Ajustes estratégicos a cada encontro, conforme adesão e dificuldades</span>
-                  </li>
-                   <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-800">Plano alimentar adaptado à sua rotina e realidade</span>
-                  </li>
-                  <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-800"> Acompanhamento próximo, mesmo à distância</span>
-                  </li>
-                   <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-800"> Educação nutricional para autonomia</span>
+                    <span class="text-gray-800">{{ item }}</span>
                   </li>
                 </ul>
-              </div>
-
-              <!-- Footer -->
-              <div>
-                <a class="block w-full bg-white border-2 border-verde-primario text-verde-primario hover:bg-verde-primario hover:text-white font-semibold py-4 rounded-full mb-4 transition-colors" href="https://wa.me/5561992098384?text=Gostaria%20de%20mais%20informações%20sobre%20o%20Plano%20Online" target="_blank" rel="noopener nofollow">
-                    Saiba mais
-            </a>
-
-                <p class="text-xs text-gray-600">
-                  Agende sua consulta
-                </p>
-              </div>
-            </div>
-
-
-
-            <!-- Plano Semanal -->
-
-            <div class="bg-gradient-to-b from-white to-gray-50 border border-verde-primario/50 rounded-xl pt-12 px-8 pb-8 text-center relative overflow-visible grid grid-rows-[auto_1fr_auto] h-full">
-
-
-              <!-- Header -->
-              <div>
-                <h3 class="text-2xl font-bold text-gray-800 mb-2">Plano Semanal</h3>
-
-
-                <!-- Pricing -->
-                <div class="mb-6">
-
+                <div class="mb-8 rounded-lg bg-verde-primario/10 p-4 text-left">
+                  <p class="font-semibold text-gray-800">Por que escolher?</p>
+                  <p class="text-sm text-gray-700">{{ plan.why }}</p>
                 </div>
               </div>
-
-             <!-- Features -->
               <div>
-                <ul class="space-y-3 mb-8 text-left">
-                  <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-700">5 consultas presenciais em 4 semanas</span>
-                  </li>
-                   <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-700">Uma vez por semana</span>
-                  </li>
-
-                   <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-700">Novo cardápio e ajustes semanais</span>
-                  </li>
-                   <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-700">Lista de compras e metas para o retorno</span>
-                  </li>
-                  <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-700">Acompanhamento com foto comparativa</span>
-                  </li>
-                </ul>
-              </div>
-
-              <!-- Footer -->
-              <div>
-                <a class="block w-full bg-white border-2 border-verde-primario text-verde-primario hover:bg-verde-primario hover:text-white font-semibold py-4 rounded-full mb-4 transition-colors" href="https://wa.me/5561992098384?text=Gostaria%20de%20mais%20informações%20sobre%20o%20Plano%20Semanal" target="_blank" rel="noopener nofollow">
-                    Saiba mais
+                <a class="block w-full bg-white border-2 border-verde-primario text-verde-primario hover:bg-verde-primario hover:text-white font-semibold py-4 rounded-full mb-4 transition-colors" :href="`https://wa.me/5561992098384?text=${encodeURIComponent('Gostaria de mais informações sobre o ' + plan.name)}`" target="_blank" rel="noopener nofollow">
+                  Saiba mais
                 </a>
-
-                <p class="text-xs text-gray-600">
-                  Agende sua consulta
-                </p>
+                <p class="text-xs text-gray-600">Agende sua consulta</p>
               </div>
             </div>
           </div>
-        </div>
-
-
-
-        <!-- Pricing Card -->
-        <div class="max-w-4xl mx-auto mt-13">
-          <div class="grid md:grid-cols-2 gap-6">
-            <!-- Plano Trimestral -->
-            <div class="bg-white border border-gray-200 hover:border-verde-primario/50 rounded-xl pt-12 px-8 pb-8 text-center relative overflow-visible transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-verde-primario/20 grid grid-rows-[auto_1fr_auto] h-full">
-              <!-- Popular badge -->
-              <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-verde-primario text-white px-6 py-2 rounded-full text-sm font-semibold">
-                Mais Popular
-              </div>
-              <!-- Header -->
-              <div>
-                <h3 class="text-2xl font-bold text-gray-800 mb-2">Plano Trimestral</h3>
-
-
-                <!-- Pricing -->
-                <div class="mb-6">
-
-                </div>
-              </div>
-
-              <!-- Features -->
-              <div>
-                <ul class="space-y-3 mb-8 text-left">
-                  <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-800">1 Encontro a cada 15 dias</span>
-                  </li>
-                   <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-800">3 presenciais + 3 online (De forma intercalada)</span>
-                  </li>
-                   <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-800">Avaliação física em todas as consultas presenciais</span>
-                  </li>
-                   <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-800">Ajustes de dieta a cada 15 dias</span>
-                  </li>
-                   <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-800">Lista de compras e metas personalizadas</span>
-                  </li>
-                  <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-800">Acompanhamento de evolução com fotos comparativas</span>
-                  </li>
-                </ul>
-              </div>
-
-              <!-- Footer -->
-              <div>
-                <a class="block w-full bg-white border-2 border-verde-primario text-verde-primario hover:bg-verde-primario hover:text-white font-semibold py-4 rounded-full mb-4 transition-colors" href="https://wa.me/5561992098384?text=Gostaria%20de%20mais%20informações%20sobre%20o%20Plano%20Trimestral" target="_blank" rel="noopener nofollow">
-                    Saiba mais
-            </a>
-
-                <p class="text-xs text-gray-600">
-                  Agende sua consulta
-                </p>
-              </div>
-            </div>
-
-            <!-- Plano Básico -->
-            <div class="bg-white border border-gray-200 hover:border-verde-primario/50 rounded-xl pt-12 px-8 pb-8 text-center relative overflow-visible transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-verde-primario/20 grid grid-rows-[auto_1fr_auto] h-full">
-              <!-- Flexible badge -->
-               <!--
-              <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-gray-300 text-gray-800 px-6 py-2 rounded-full text-sm font-semibold">
-                Mais Flexível
-              </div>
--->
-              <!-- Header -->
-              <div>
-                <h3 class="text-2xl font-bold text-gray-800 mb-2">Plano Básico</h3>
-
-
-                <!-- Pricing -->
-                <div class="mb-6">
-
-                </div>
-              </div>
-
-              <!-- Features -->
-              <div>
-                <ul class="space-y-3 mb-8 text-left">
-                  <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-700">1 consulta + 1 retorno em até 30 dias</span>
-                  </li>
-                   <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-700">Presencial</span>
-                  </li>
-                   <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-700">Avaliação física completa</span>
-                  </li>
-                   <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-700">Plano alimentar calculado para o seu objetivo</span>
-                  </li>
-                   <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-700">Lista de compras e metas para o retorno</span>
-                  </li>
-                  <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-700">Foto comparativa</span>
-                  </li>
-                </ul>
-              </div>
-
-              <!-- Footer -->
-              <div>
-                <a class="block w-full bg-white border-2 border-verde-primario text-verde-primario hover:bg-verde-primario hover:text-white font-semibold py-4 rounded-full mb-4 transition-colors" href="https://wa.me/5561992098384?text=Gostaria%20de%20mais%20informações%20sobre%20o%20Plano%20Básico" target="_blank" rel="noopener nofollow">
-                    Saiba mais
-            </a>
-
-                <p class="text-xs text-gray-600">
-                  Agende sua consulta
-                </p>
-              </div>
-            </div>
-
-            <!-- Plano Semestral (oculto: altere v-if para true para exibir novamente) -->
-            <div v-if="false" class="bg-white border border-gray-200 hover:border-verde-primario/50 rounded-xl pt-12 px-8 pb-8 text-center relative overflow-visible transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-verde-primario/20 grid grid-rows-[auto_1fr_auto] h-full">
-              <!-- Flexible badge -->
-               <!--
-              <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-gray-300 text-white px-6 py-2 rounded-full text-sm font-semibold">
-                Mais Flexível
-              </div>
--->
-              <!-- Header -->
-              <div>
-                <h3 class="text-2xl font-bold text-gray-800 mb-2">Plano Semestral</h3>
-
-
-                <!-- Pricing -->
-                <div class="mb-6">
-
-                </div>
-              </div>
-
-             <!-- Features -->
-              <div>
-                <ul class="space-y-3 mb-8 text-left">
-                  <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-800">6 consultas mensais presenciais (1 Presencial por mês)</span>
-                  </li>
-                   <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-800">Avaliação física completa em todas as consultas</span>
-                  </li>
-                   <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-800">Estratégias práticas para alimentação na rotina</span>
-                  </li>
-                   <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-800">Plano alimentar adaptado a imprevistos e vida real</span>
-                  </li>
-                  <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-800">Acompanhamento próximo e personalizado</span>
-                  </li>
-                   <li class="flex items-center gap-3">
-                    <span class="text-verde-primario w-5 h-5 flex-shrink-0">✓</span>
-                    <span class="text-gray-800">Educação nutricional para autonomia</span>
-                  </li>
-                </ul>
-              </div>
-
-              <!-- Footer -->
-              <div>
-            <a class="block w-full bg-white border-2 border-verde-primario text-verde-primario hover:bg-verde-primario hover:text-white font-semibold py-4 rounded-full mb-4 transition-colors" href="https://wa.me/5561992098384?text=Gostaria%20de%20mais%20informações%20sobre%20o%20Plano%20Semestral" target="_blank" rel="noopener nofollow">
-                    Saiba mais
-            </a>
-                <p class="text-xs text-gray-600">
-                  Agende sua consulta
-                </p>
-              </div>
-            </div>
-          </div>
+          <p class="mt-6 text-center text-xs text-gray-600">*Todos os parcelamentos no cartão estão sujeitos a juros e taxas da máquina.</p>
         </div>
 
           <!-- Money Back Guarantee -->
